@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroTop - Automação Silo 04</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="painel-automacao">
+        <header class="painel-header">
+            <div class="logo-agro">AgroTop <span>Sistemas</span></div>
+            <div class="silo-identificacao">MONITORAMENTO: SILO 04</div>
+        </header>
+
+        <main class="painel-conteudo">
+            
+            <div class="coluna-silo">
+                <div class="silo-container">
+                    <div class="silo-topo"></div>
+                    <div class="silo-corpo">
+                        <div id="nivel-graos" class="nivel-graos"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="coluna-dados">
+                <div class="display-digital">
+                    <label>Massa Armazenada</label>
+                    <div id="peso-display" class="led-numerico">0 <span>kg</span></div>
+                </div>
+
+                <div class="status-painel">
+                    <div id="led-alarme" class="led-indicador"></div>
+                    <span id="texto-status">ESTEIRA LIBERADA</span>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="painel-controles">
+            <button id="btn-carregar" class="btn btn-agro">Acionar Esteira (+500kg)</button>
+            <button id="btn-descarregar" class="btn btn-caminhao">Liberar para Caminhão</button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

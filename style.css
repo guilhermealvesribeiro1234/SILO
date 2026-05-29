@@ -1,0 +1,225 @@
+/* Configurações de Reset e Cores AgroTech */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Consolas', 'Courier New', Courier, monospace; /* Fonte estilo terminal/industrial */
+}
+
+body {
+    background-color: #141913; /* Verde escuro quase preto */
+    color: #e2e8f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Container Principal do Painel */
+.painel-automacao {
+    width: 650px;
+    background-color: #1e261c; /* Fundo do painel */
+    border: 3px solid #2d3b2a;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+}
+
+/* Cabeçalho */
+.painel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #2d3b2a;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.logo-agro {
+    font-weight: bold;
+    color: #2ecc71;
+    font-size: 20px;
+}
+
+.logo-agro span {
+    color: #fff;
+    font-size: 14px;
+}
+
+.silo-identificacao {
+    background-color: #273224;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    border: 1px solid #3d4f39;
+}
+
+/* Layout Interno */
+.painel-conteudo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+/* Componente Visual do Silo */
+.coluna-silo {
+    width: 40%;
+    display: flex;
+    justify-content: center;
+}
+
+.silo-container {
+    width: 140px;
+    height: 240px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.silo-topo {
+    width: 0;
+    height: 0;
+    border-left: 70px solid transparent;
+    border-right: 70px solid transparent;
+    border-bottom: 30px solid #34495e; /* Cor metálica do teto */
+}
+
+.silo-corpo {
+    width: 140px;
+    height: 210px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 3px solid #34495e;
+    border-top: none;
+    border-radius: 0 0 15px 15px;
+    position: relative;
+    overflow: hidden; /* Corta os grãos que passarem do limite */
+}
+
+/* Grãos subindo (Animação CSS via Transition) */
+.nivel-graos {
+    width: 100%;
+    height: 0%; /* Controlado dinamicamente pelo JS */
+    background-color: #d69e2e; /* Cor cor-de-soja madura */
+    position: absolute;
+    bottom: 0;
+    transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: inset 0 10px 10px rgba(0,0,0,0.15);
+}
+
+/* Coluna de Informações e Telas Digitais */
+.coluna-dados {
+    width: 55%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.display-digital {
+    background-color: #0b0f0a;
+    border: 2px solid #2d3b2a;
+    padding: 15px;
+    border-radius: 6px;
+}
+
+.display-digital label {
+    font-size: 12px;
+    color: #718096;
+    text-transform: uppercase;
+}
+
+.led-numerico {
+    font-size: 42px;
+    color: #2ecc71;
+    text-align: right;
+    font-weight: bold;
+}
+
+.led-numerico span {
+    font-size: 18px;
+    color: #4a5568;
+}
+
+/* Painel de Alarme LED */
+.status-painel {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: #0b0f0a;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #2d3b2a;
+}
+
+.led-indicador {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #1b4d22; /* Verde apagado inicial */
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
+}
+
+/* Estado de Alarme Crítico Ativado via JS */
+.led-critico {
+    background-color: #ff0000 !important;
+    box-shadow: 0 0 15px #ff0000, inset 0 2px 3px #fff !important;
+    animation: piscar 0.6s infinite alternate;
+}
+
+#texto-status {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Botões e Interface Operacional */
+.painel-controles {
+    display: flex;
+    justify-content: space-between;
+    border-top: 2px solid #2d3b2a;
+    padding-top: 20px;
+}
+
+.btn {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+}
+
+.btn-agro {
+    background-color: #27ae60;
+    color: white;
+    width: 55%;
+}
+
+.btn-agro:hover:not(:disabled) {
+    background-color: #2ecc71;
+}
+
+.btn-agro:disabled {
+    background-color: #2c3e50;
+    color: #7f8c8d;
+    cursor: not-allowed;
+    border: 1px solid #34495e;
+}
+
+.btn-caminhao {
+    background-color: #2980b9;
+    color: white;
+    width: 40%;
+}
+
+.btn-caminhao:hover {
+    background-color: #3498db;
+}
+
+/* Animação do LED Pulsante */
+@keyframes piscar {
+    from { opacity: 1; filter: brightness(1); }
+    to { opacity: 0.4; filter: brightness(1.5); }
+}
